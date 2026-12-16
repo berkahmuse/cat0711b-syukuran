@@ -14,8 +14,13 @@ ENTRY = (
 )
 
 
+def entry_text() -> str:
+    """The ransom line itself; validation and writing stay in main()."""
+    return ENTRY
+
+
 def main() -> int:
-    if not 1 <= len(ENTRY) <= 120:
+    if not 1 <= len(entry_text()) <= 120:
         print(f"entry length {len(ENTRY)} outside 1-120", file=sys.stderr)
         return 1
     if "\n" in ENTRY or "\r" in ENTRY:
